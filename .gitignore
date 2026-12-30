@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Secret files
+.env
+.env.*
+!.env.example
+
+# Database
+*.sqlite3
+
+# Media and editor files
+media/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

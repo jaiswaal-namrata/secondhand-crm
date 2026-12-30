@@ -1,0 +1,49 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f9">
+  <title>Customer sign in — SecondHand Tech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="{% static 'css/style.css' %}" rel="stylesheet">
+  <link href="{% static 'css/responsive.css' %}" rel="stylesheet">
+  <script src="{% static 'js/script.js' %}" defer></script>
+  <script src="{% static 'js/accounts.js' %}" defer></script>
+</head>
+<body class="account-page">
+  <div class="announcement-bar"><span><i class="bi bi-box-seam"></i> Free shipping on orders over ₹2,500</span><span class="announcement-note">Good tech deserves a second life.</span></div>
+  <header class="site-header"><nav class="navbar container site-nav" aria-label="Main navigation">
+    <a class="brand" href="{% url 'home' %}" aria-label="SecondHand Tech home"><span class="brand-mark"><i class="bi bi-arrow-repeat"></i></span>SecondHand Tech</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation"><i class="bi bi-list"></i></button>
+    <div class="nav-content" id="primary-navigation"><div class="nav-links"><a class="nav-link" href="{% url 'home' %}">Home</a><a class="nav-link" href="/products.html">Shop</a><a class="nav-link" href="/cart.html">Your bag</a></div><div class="nav-actions"><a class="cart-link" href="/cart.html" aria-label="Shopping bag"><i class="bi bi-bag"></i><span>Bag</span><span class="cart-count" aria-live="polite">0</span></a></div></div>
+  </nav></header>
+
+  <main class="account-main"><div class="container account-layout">
+    <section class="account-story"><span class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> YOUR SECONDHAND TECH ACCOUNT</span><h1>Good gear.<br><span>Good to see you.</span></h1><p>Keep track of your good finds and make your next checkout a little easier.</p><div class="account-story-note"><i class="bi bi-shield-check"></i><span><strong>Secure account experience</strong><br>Sign in with your Django customer account.</span></div></section>
+    <section class="account-card">
+      <nav class="account-tabs" aria-label="Account access"><span class="active" aria-current="page">Sign in</span><a href="{% url 'accounts:register' %}">Create account</a></nav>
+      <h2>Welcome back.</h2><p class="account-card-intro">Sign in to your SecondHand Tech customer account.</p>
+      <form id="customer-login-form" method="post" action="{% url 'accounts:login' %}" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}<p class="form-feedback">{{ form.non_field_errors.0 }}</p>{% endif %}
+        <label class="form-field"><span>Email address</span>{{ form.username }}{{ form.username.errors }}</label>
+        <label class="form-field password-field"><span>Password</span><span class="password-input-wrap">{{ form.password }}<button class="password-toggle" type="button" data-password-target="id_password" aria-label="Show password" aria-pressed="false"><i class="bi bi-eye"></i></button></span>{{ form.password.errors }}</label>
+        <div class="account-form-options"><button class="forgot-password-link" id="forgot-password" type="button">Forgot password?</button></div>
+        <p class="demo-hint">Use your customer account credentials. Passwords are securely handled by Django.</p>
+        <p class="form-feedback" id="account-message" aria-live="polite">{% for message in messages %}{{ message }}{% endfor %}</p>
+        <button class="button button-dark account-submit" type="submit">Sign in <i class="bi bi-arrow-right"></i></button>
+      </form>
+      <p class="account-switch">New to SecondHand Tech? <a href="{% url 'accounts:register' %}">Create a customer account</a></p>
+      <a class="admin-entry-link" href="{% url 'accounts:staff_login' %}"><i class="bi bi-person-lock"></i> Staff or admin sign in</a>
+    </section>
+  </div></main>
+
+  <footer class="simple-footer"><div class="container"><a class="brand brand-footer" href="{% url 'home' %}"><span class="brand-mark"><i class="bi bi-arrow-repeat"></i></span>SecondHand Tech</a><span>Good tech deserves a second life.</span><a href="/products.html">Back to shopping</a></div></footer>
+  <div class="toast-message" role="status" aria-live="polite"></div>
+</body>
+</html>

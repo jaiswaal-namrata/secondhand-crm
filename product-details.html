@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f9">
+  <title>Product details — SecondHand Tech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/responsive.css" rel="stylesheet">
+  <script src="assets/js/product-data.js" defer></script>
+  <script src="assets/js/product-details.js" defer></script>
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body>
+  <div class="announcement-bar"><span><i class="bi bi-box-seam"></i> Free shipping on orders over ₹2,500</span><span class="announcement-note">Good tech deserves a second life.</span></div>
+  <header class="site-header"><nav class="navbar container site-nav" aria-label="Main navigation">
+    <a class="brand" href="index.html" aria-label="SecondHand Tech home"><span class="brand-mark"><i class="bi bi-arrow-repeat"></i></span>SecondHand Tech</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation"><i class="bi bi-list"></i></button>
+    <div class="nav-content" id="primary-navigation"><div class="nav-links"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="products.html">Shop</a><a class="nav-link" href="index.html#categories">Categories</a><a class="nav-link" href="index.html#about">Our story</a></div><div class="nav-actions"><a class="icon-link account-link" href="login.html" aria-label="Customer account"><i class="bi bi-person"></i></a><a class="cart-link" href="cart.html" aria-label="Shopping bag"><i class="bi bi-bag"></i><span>Bag</span><span class="cart-count" aria-live="polite">0</span></a></div></div>
+  </nav></header>
+
+  <main class="shop-page product-details-page">
+    <div class="container">
+      <div class="catalog-breadcrumb"><a href="index.html">Home</a><i class="bi bi-chevron-right"></i><a href="products.html">Shop</a><i class="bi bi-chevron-right"></i><span id="detail-breadcrumb">Product details</span></div>
+      <div class="details-layout">
+        <section class="details-gallery" aria-label="Product images">
+          <div class="details-main-image"><span class="product-badge" id="detail-condition-badge">SAMPLE</span><img id="detail-main-image" src="" alt=""></div>
+          <div class="details-thumbnails" id="detail-thumbnails" aria-label="Choose product image"></div>
+        </section>
+        <section class="details-info">
+          <span class="eyebrow"><span class="eyebrow-line"></span> <span id="detail-category">SECOND-HAND TECH</span></span>
+          <h1 id="detail-name">Product details</h1>
+          <p class="detail-brand" id="detail-brand">Sample product</p>
+          <p class="detail-description" id="detail-description"></p>
+          <div class="detail-price-row"><strong id="detail-price">₹0</strong><del id="detail-reference"></del></div>
+          <div class="detail-status-grid">
+            <div><i class="bi bi-patch-check"></i><span><small>Condition</small><strong id="detail-condition">Good</strong></span></div>
+            <div><i class="bi bi-shield-check"></i><span><small>Warranty</small><strong id="detail-warranty">Demo warranty</strong></span></div>
+            <div><i class="bi bi-box-seam"></i><span><small>Availability</small><strong id="detail-availability">In stock</strong></span></div>
+          </div>
+          <div class="detail-demo-note"><i class="bi bi-info-circle"></i><span>Sample pricing, condition and warranty details are for frontend demonstration.</span></div>
+          <button class="button button-dark detail-add-button" id="detail-add" type="button" data-add-to-cart="true">Add to cart <i class="bi bi-plus-lg"></i></button>
+        </section>
+      </div>
+
+      <div class="details-content-grid">
+        <section class="details-panel"><h2>Specifications</h2><ul class="detail-spec-list" id="detail-specs"></ul></section>
+        <section class="details-panel"><h2>Visible wear and tear</h2><p class="detail-wear" id="detail-wear"></p><div class="detail-check-note"><i class="bi bi-tools"></i><span>Every sample item has been described honestly and checked for basic functionality.</span></div></section>
+      </div>
+
+      <section class="related-products-section">
+        <div class="section-heading"><div><span class="eyebrow"><span class="eyebrow-line"></span> KEEP LOOKING</span><h2>Related products<span class="heading-dot">.</span></h2></div><a class="text-link" href="products.html">View all gear <i class="bi bi-arrow-right"></i></a></div>
+        <div class="product-grid" id="related-products"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="simple-footer"><div class="container"><a class="brand brand-footer" href="index.html"><span class="brand-mark"><i class="bi bi-arrow-repeat"></i></span>SecondHand Tech</a><span>Good tech deserves a second life.</span><a href="admin/login.html">Admin sign in</a></div></footer>
+  <div class="toast-message" role="status" aria-live="polite"></div>
+</body>
+</html>

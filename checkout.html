@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f9">
+  <title>Checkout — SecondHand Tech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/responsive.css" rel="stylesheet">
+  <script src="assets/js/script.js" defer></script>
+  <script src="assets/js/checkout.js" defer></script>
+</head>
+<body>
+  <div class="announcement-bar"><span><i class="bi bi-box-seam"></i> Free shipping on orders over ₹2,500</span><span class="announcement-note">Good tech deserves a second life.</span></div>
+  <header class="site-header"><nav class="navbar container site-nav" aria-label="Main navigation">
+    <a class="brand" href="index.html" aria-label="SecondHand Tech home"><span class="brand-mark"><i class="bi bi-arrow-repeat"></i></span>SecondHand Tech</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation"><i class="bi bi-list"></i></button>
+    <div class="nav-content" id="primary-navigation"><div class="nav-links"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="products.html">Shop</a><a class="nav-link" href="cart.html">Your bag</a></div>
+      <div class="nav-actions"><a class="icon-link account-link" href="login.html" aria-label="Customer account"><i class="bi bi-person"></i></a><a class="cart-link" href="cart.html" aria-label="Shopping bag"><i class="bi bi-bag"></i><span>Bag</span><span class="cart-count" aria-live="polite">0</span></a></div>
+    </div>
+  </nav></header>
+  <main class="shop-page checkout-page">
+    <div class="container">
+      <div class="catalog-breadcrumb"><a href="cart.html">Your bag</a><i class="bi bi-chevron-right"></i><span>Checkout</span></div>
+      <div class="page-title-row"><div><span class="eyebrow"><span class="eyebrow-line"></span> ALMOST YOURS</span><h1>Checkout<span class="heading-dot">.</span></h1></div><span class="guest-checkout-note"><i class="bi bi-person-check"></i> Guest checkout</span></div>
+      <div class="checkout-empty" id="checkout-empty" hidden><i class="bi bi-bag"></i><h2>Your bag is empty.</h2><p>Add something good before checking out.</p><a class="button button-dark" href="products.html">Browse the shop <i class="bi bi-arrow-right"></i></a></div>
+      <div class="checkout-success" id="checkout-success" role="status" hidden></div>
+      <div class="checkout-layout" id="checkout-layout">
+        <form class="checkout-form" id="checkout-form">
+          <section class="form-section"><div class="form-section-title"><span>01</span><div><h2>Contact information</h2><p>We’ll use this for your order updates.</p></div></div>
+            <label class="form-field"><span>Email address</span><input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
+            <div class="form-field-row"><label class="form-field"><span>First name</span><input type="text" name="firstName" autocomplete="given-name" required></label><label class="form-field"><span>Last name</span><input type="text" name="lastName" autocomplete="family-name" required></label></div>
+          </section>
+          <section class="form-section"><div class="form-section-title"><span>02</span><div><h2>Shipping address</h2><p>Where should we send your good find?</p></div></div>
+            <label class="form-field"><span>Address</span><input type="text" name="address" autocomplete="street-address" placeholder="House number and street" required></label>
+            <div class="form-field-row"><label class="form-field"><span>City</span><input type="text" name="city" autocomplete="address-level2" required></label><label class="form-field"><span>State</span><input type="text" name="state" autocomplete="address-level1" required></label></div>
+            <div class="form-field-row"><label class="form-field"><span>PIN code</span><input type="text" name="postalCode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="postal-code" placeholder="6-digit PIN" required></label><label class="form-field"><span>Phone number</span><input type="tel" name="phone" inputmode="tel" pattern="[0-9]{10}" maxlength="10" autocomplete="tel" required></label></div>
+          </section>
+          <div class="demo-payment-note"><i class="bi bi-info-circle"></i><span><strong>Frontend demo checkout.</strong> This places a sample order only; no payment is taken and no shipping request is sent.</span></div>
+          <p class="form-feedback" id="checkout-message" aria-live="polite"></p>
+          <button class="button button-dark place-order-button" type="submit">Place demo order <i class="bi bi-arrow-right"></i></button>
+        </form>
+        <aside class="order-summary checkout-summary" aria-label="Order summary"><h2>Your order</h2><div class="checkout-items" id="checkout-items"></div>
+          <div class="summary-row"><span>Subtotal</span><strong id="checkout-subtotal">₹0</strong></div><div class="summary-row"><span>Shipping</span><strong id="checkout-shipping">₹0</strong></div><div class="summary-total"><span>Total</span><strong id="checkout-total">₹0</strong></div>
+          <a class="summary-edit-link" href="cart.html"><i class="bi bi-pencil"></i> Edit your bag</a>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="simple-footer"><div class="container"><a class="brand brand-footer" href="index.html"><span class="brand-mark"><i class="bi bi-arrow-repeat"></i></span>SecondHand Tech</a><span>Good tech deserves a second life.</span><a href="admin/login.html">Admin sign in</a></div></footer>
+  <div class="toast-message" role="status" aria-live="polite"></div>
+</body>
+</html>
